@@ -1,0 +1,585 @@
+/* Base Reset */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+  font-family: "Poppins", sans-serif; 
+}
+
+html { 
+  scroll-behavior: smooth; 
+}
+
+/* Header */
+.header { 
+  height: 100vh; 
+  width: 100%; 
+  background: linear-gradient(rgba(54, 54, 197, 0.6), rgba(0, 0, 0, 0.5)), url("images/mobilix.jpeg") center/cover no-repeat; 
+  position: relative; 
+  color: #fff; 
+}
+
+/* Navbar */
+.navbar { 
+  width: 100%; 
+  padding: 18px 8%; 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  background: rgba(255, 255, 255, 0.97); 
+  backdrop-filter: blur(10px); 
+  z-index: 999; 
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); 
+  transition: all 0.3s ease; 
+  height: 70px; /* Fixed height for consistent mobile menu positioning */
+}
+
+.navbar.scrolled { 
+  background: rgba(255, 255, 255, 1); 
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15); 
+}
+
+.nav-logo img { 
+  width: 140px; 
+}
+
+/* Nav Menu */
+.nav-menu { 
+  list-style: none; 
+  display: flex; 
+  gap: 30px; 
+}
+
+.nav-menu li a { 
+  position: relative; 
+  text-decoration: none; 
+  color: #333; 
+  font-weight: 500; 
+  padding: 5px 0; 
+  transition: color 0.4s ease, font-weight 0.3s ease; 
+}
+
+.nav-menu li a::after { 
+  content: ""; 
+  position: absolute; 
+  left: 0; 
+  bottom: -3px; 
+  width: 0%; 
+  height: 2px; 
+  background: #5606be; 
+  transition: width 0.4s ease; 
+}
+
+.nav-menu li a:hover, 
+.nav-menu li a.active { 
+  color: #5606be; 
+  font-weight: 600; 
+}
+
+.nav-menu li a:hover::after, 
+.nav-menu li a.active::after { 
+  width: 100%; 
+  transition: width 0.4s ease; 
+}
+
+/* Mobile icon */
+.nav-icons i { 
+  font-size: 25px; 
+  color: #5606be; 
+  cursor: pointer; 
+  display: none; 
+}
+
+/* Hero Section */
+.text-box { 
+  text-align: center; 
+  position: absolute; 
+  top: 50%; 
+  left: 50%; 
+  transform: translate(-50%, -50%); 
+}
+
+.text-box h1 { 
+  font-size: 50px; 
+  font-weight: 600; 
+}
+
+.text-box p { 
+  margin: 20px 0; 
+  font-size: 18px; 
+}
+
+.hero-btn { 
+  display: inline-block; 
+  text-decoration: none; 
+  color: #fff; 
+  background: #5606be; 
+  padding: 12px 32px; 
+  border-radius: 8px; 
+  transition: all 0.3s ease; 
+}
+
+.hero-btn:hover { 
+  background: #3a0495; 
+  transform: scale(1.05); 
+}
+
+/* About Section */
+.about-section { 
+  text-align: center; 
+  padding: 100px 10%; 
+  line-height: 1.7; 
+}
+
+/* Services */
+.services-section {
+    padding: 60px 0;
+    background: #fff;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    padding: 20px;
+}
+
+.service-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 0 0 2px #eee inset;
+    transition: .3s ease;
+    cursor: pointer;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.15), 0 0 0 2px #ff8c00 inset;
+}
+
+
+/* Testimonials */
+.testimonials-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding: 20px;
+}
+
+.testimonial-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+  transition: .3s ease;
+  border: 1px solid #eee;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.testimonial-card img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 12px;
+  border: 3px solid #f5a623;
+}
+
+.testimonial-card h4 {
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+
+/* FAQ Section Styles */
+.faq-section {
+    background: var(--text-light); /* Light background for FAQ */
+    /* padding-top removed here, handled by body */
+}
+
+.faq-section h2 {
+    /* Inherits section-title h2 styles, but needs some margin adjustment */
+    margin-bottom: 50px; /* Aligned with section-title margin */
+}
+/* The ::after for FAQ section h2 is already covered by .section-title h2::after */
+
+.faq-accordion {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left; /* Align accordion content left */
+}
+
+.faq-item {
+    background: #FFFFFF;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--card-shadow);
+    margin-bottom: 15px; /* Reduced margin-bottom */
+    overflow: hidden; /* Important for accordion content transition */
+    transition: box-shadow 0.3s ease;
+}
+
+.faq-item:hover {
+    box-shadow: var(--card-hover-shadow);
+}
+
+.accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 18px 22px; /* Slightly reduced padding */
+    background-color: var(--background-light); /* Lighter background for header */
+    color: var(--secondary-color);
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border-bottom: 1px solid rgba(0,0,0,0.05); /* Subtle separator */
+}
+
+.accordion-header:hover {
+    background-color: rgba(255, 165, 0, 0.1); /* Light orange hover */
+}
+
+.accordion-header::after {
+    content: '\2b'; /* Plus icon */
+    font-family: 'Font Awesome 5 Free'; /* Use Font Awesome */
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    transition: transform 0.3s ease;
+}
+
+.accordion-header.active {
+    background-color: var(--primary-color); /* Orange background when active */
+    color: var(--text-light); /* White text when active */
+    border-bottom-color: transparent; /* Remove border when active */
+    border-top-left-radius: var(--border-radius-lg); /* Maintain radius */
+    border-top-right-radius: var(--border-radius-lg); /* Maintain radius */
+}
+
+.accordion-header.active::after {
+    content: '\2212'; /* Minus icon */
+    transform: rotate(0deg); /* No rotation needed for minus */
+    color: var(--text-light); /* White icon when active */
+}
+
+.accordion-content {
+    background-color: #FFFFFF; /* White background for content */
+    padding: 0 22px; /* Slightly reduced padding */
+    max-height: 0; /* Hidden by default */
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+}
+
+.accordion-content.active {
+    max-height: 500px; /* Adjust as needed, large enough to fit content */
+    padding: 18px 22px; /* Add padding when active */
+}
+
+.accordion-content p {
+    font-size: 1rem;
+    color: var(--secondary-color);
+}
+
+/* Contact Section */
+.contact-section { 
+  text-align: center; 
+  padding: 100px 10%; 
+  background: #f9f9f9; 
+}
+
+.contact-col { 
+  flex: 1 1 45%; 
+  background: #fff; 
+  border-radius: 10px; 
+  padding: 35px; 
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+}
+
+.contact-col form input, 
+.contact-col form textarea { 
+  width: 100%; 
+  padding: 12px; 
+  margin: 10px 0; 
+  border: 1px solid #ccc; 
+  border-radius: 6px; 
+}
+
+/* Footer */
+.footer {
+  background: #111;
+  color: white;
+  padding: 60px 10% 30px;
+  text-align: center;
+}
+
+.footer-main {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 35px;
+}
+
+.footer-box h4 {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.footer-box ul {
+  list-style: none;
+}
+
+.footer-box ul li {
+  margin: 8px 0;
+}
+
+.footer-box ul li a {
+  color: #ccc;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-box ul li a:hover {
+  color: #fff;
+}
+
+.social-icons a {
+  color: #ccc;
+  font-size: 22px;
+  margin: 0 12px;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #fff;
+}
+
+@media(max-width: 768px) {
+  .footer-main {
+    text-align: center;
+    flex-direction: column;
+  }
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) { 
+  .nav-menu { 
+    position: fixed; 
+    top: 70px; /* Position below fixed navbar */
+    right: -100%; 
+    flex-direction: column; 
+    background: #fff; 
+    width: 220px; 
+    height: calc(100vh - 70px); /* Full height minus navbar */
+    justify-content: flex-start; 
+    align-items: center; 
+    gap: 25px; 
+    padding-top: 20px; 
+    transition: 0.4s ease; 
+    box-shadow: -2px 0 15px rgba(0, 0, 0, 0.1); 
+  }
+
+  .nav-menu.active { 
+    right: 0; 
+  }
+
+  .nav-icons i { 
+    display: block; 
+  }
+
+  .text-box h1 { 
+    font-size: 34px; 
+  }
+
+  .row { 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 40px; /* Increased gap for mobile stacking */
+  }
+
+  .service-card, 
+  .testimonial-card, 
+  .contact-col { 
+    flex-basis: 100%; 
+    max-width: 100%; 
+  }
+
+  .about-section, 
+  .services-section, 
+  .testimonials, 
+  .contact-section { 
+    padding: 80px 5%; /* Reduced padding on mobile */
+  }
+
+  .text-box p { 
+    font-size: 16px; 
+  }
+}
+
+@media (max-width: 480px) { 
+  .navbar { 
+    padding: 15px 5%; 
+  }
+
+  .nav-logo img { 
+    width: 120px; 
+  }
+
+  .text-box h1 { 
+    font-size: 28px; 
+  }
+
+  .service-card { 
+    padding: 30px 20px; 
+  }
+
+  .testimonial-card { 
+    padding: 30px 20px; 
+  }
+
+  .contact-col { 
+    padding: 25px; 
+  }
+}
+
+/* Footer Styles */
+        .footer {
+            background-color: #333;
+            color: white;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: transform 0.3s ease; /* Smooth hide/show on scroll */
+        }
+
+        .foot {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .footlinks {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footlinks h4 {
+            margin-bottom: 10px;
+            cursor: pointer; /* For toggle click */
+            user-select: none;
+        }
+
+        .footlinks ul {
+            list-style: none;
+            display: block; /* Default visible on desktop */
+        }
+
+        .footlinks li {
+            margin-bottom: 5px;
+        }
+
+        .footlinks a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footlinks a:hover {
+            color: #ccc;
+        }
+
+        .social {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .social a {
+            color: white;
+            font-size: 24px;
+            transition: color 0.3s;
+        }
+
+        .social a:hover {
+            color: #ccc;
+        }
+
+        /* Hide footer on scroll down (mobile only) */
+        .footer.hidden {
+            transform: translateY(100%);
+        }
+
+        /* Responsive: Mobile styles */
+        @media (max-width: 768px) {
+            .foot {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 15px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .footlinks ul {
+                display: none; /* Initially hidden on mobile */
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+
+            .footlinks ul.show {
+                display: block;
+                max-height: 200px; /* Adjust based on content */
+            }
+
+            /* Fixed footer height on mobile for better UX */
+            .footer {
+                padding: 15px 0;
+                box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            }
+
+            body {
+                padding-bottom: 100px; /* Adjust for mobile footer height */
+            }
+        }
+
+        /* Desktop: Always visible */
+        @media (min-width: 769px) {
+            .footer {
+                position: relative;
+                transform: none !important; /* No hide/show on desktop */
+            }
+
+            body {
+                padding-bottom: 0;
+            }
+        }
